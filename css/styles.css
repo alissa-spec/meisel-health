@@ -263,8 +263,9 @@ em {
   background: var(--color-forest);
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 36px;
+  gap: clamp(12px, 3dvh, 36px);
+  padding: 72px 24px 24px;
+  overflow-y: auto;
   opacity: 0;
   transition: opacity var(--transition-slow);
 }
@@ -276,10 +277,14 @@ em {
 
 .nav__overlay-link {
   font-family: var(--font-display);
-  font-size: var(--text-5xl);
+  font-size: clamp(24px, 6dvh, var(--text-5xl));
+  line-height: 1.15;
   color: var(--color-white);
   transition: color var(--transition-fast);
 }
+
+.nav__overlay-link:first-child { margin-top: auto; }
+.nav__overlay-link:last-child { margin-bottom: auto; }
 
 .nav__overlay-link:hover { color: var(--color-gold); }
 

@@ -33,7 +33,6 @@
    * ======================================================================= */
 
   const initMobileNav = () => {
-    const nav       = document.querySelector('.nav');
     const hamburger = document.querySelector('.nav__hamburger');
     const overlay   = document.querySelector('.nav__overlay');
     const links     = overlay?.querySelectorAll('a');
@@ -45,6 +44,8 @@
       overlay.classList.add('active');
       document.body.style.overflow = 'hidden';
       hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', 'Close menu');
+      overlay.setAttribute('aria-hidden', 'false');
     };
 
     const close = () => {
@@ -52,6 +53,8 @@
       overlay.classList.remove('active');
       document.body.style.overflow = '';
       hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open menu');
+      overlay.setAttribute('aria-hidden', 'true');
     };
 
     const toggle = () => {
@@ -66,7 +69,10 @@
 
     // Close on Escape key
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape' && overlay.classList.contains('active')) {
+        close();
+        hamburger.focus();
+      }
     });
   };
 
