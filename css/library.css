@@ -1,0 +1,62 @@
+.library-intro, .reading-head { background: var(--sage); padding-block: clamp(2.5rem, 5vw, 5rem); }
+.library-intro .wrap, .library-list .wrap { max-width: 62rem; }
+.library-intro .lede { max-width: 57ch; }
+.library-list h2 { margin-bottom: 2rem; }
+.guide-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr) auto;
+  gap: 2rem;
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+.guide-row img { width: 100%; aspect-ratio: 8/5; object-fit: cover; }
+.guide-row .kicker { margin-bottom: .5rem; }
+.guide-row > span { font-size: 1.75rem; color: var(--color-forest-mid); }
+.guide-row:hover h3, .reading-head a:hover, .reading-layout nav a:hover, .byline:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.directory, .more { background: var(--color-cream-deep); }
+.reading-head .wrap { display: grid; align-items: center; gap: 5vw; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); }
+.reading-head h1 { font-size: clamp(2.45rem, 5vw, 4.6rem); }
+.reading-head img { aspect-ratio: 1.28; object-fit: cover; width: 100%; }
+.reading-head .lede { max-width: 54ch; }
+.reading-head a { text-decoration: underline; text-underline-offset: .26em; }
+.reading-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 43rem);
+  gap: clamp(2.5rem, 7vw, 6.25rem);
+  padding-block: var(--pad);
+  justify-content: center;
+}
+.reading-layout aside { align-self: start; }
+.byline { display: flex; align-items: center; gap: .95rem; font-size: .875rem; line-height: 1.5; }
+.byline img { border-radius: 50%; width: 3.5rem; height: 3.5rem; object-fit: cover; object-position: 50% 25%; }
+.byline strong { font-size: 1rem; }
+.reading-layout nav { border-top: 1px solid var(--rule); margin-top: 1.65rem; padding-top: 1.5rem; }
+.reading-layout ol { display: grid; gap: .75rem; list-style: decimal; padding-inline-start: 1.25rem; line-height: 1.45; }
+.reading-layout li::marker { color: var(--color-forest-mid); }
+.reading-body section + section { margin-top: 2.35rem; }
+.reading-body h2 { text-wrap: pretty; font-size: clamp(2rem, 3vw, 2.55rem); }
+.reading-body p:not(.caption) { font-size: 1.125rem; line-height: 1.78; }
+.citations { border-top: 1px solid var(--rule); padding-top: 2rem; }
+.citations ul, .more ul { display: grid; gap: .9rem; }
+.citations ul { font-size: 1rem; margin: 1.25rem auto; }
+.more { padding-block: 3.2rem; }
+.reading-layout a { overflow-wrap: anywhere; }
+@media (min-width: 861px) and (min-height: 740px) {
+  .reading-layout aside { position: sticky; top: calc(var(--bar) + 2rem); }
+}
+@media (max-width: 860px) {
+  .reading-layout { grid-template-columns: minmax(0, 40rem); padding-top: 2rem; }
+  .reading-head .wrap { grid-template-columns: 1fr; gap: 1.6rem; }
+  .reading-head img { aspect-ratio: 2.2; }
+}
+@media (max-width: 768px) {
+  .reading-head h1 { font-size: clamp(2.2rem, 9vw, 3.4rem) !important; }
+  .reading-body h2 { font-size: clamp(1.8rem, 7.6vw, 2.3rem) !important; }
+  .guide-row { grid-template-columns: minmax(4.5rem, 24%) minmax(0, 1fr); gap: 1.1rem; }
+  .guide-row > span { display: none; }
+  .guide-row h3 { font-size: clamp(1.35rem, 5.75vw, 1.85rem) !important; line-height: 1.15 !important; }
+  .guide-row img { aspect-ratio: .85; }
+  .guide-row .kicker { letter-spacing: .07em; font-size: .68rem; }
+  .reading-body p:not(.caption) { font-size: 1.0625rem; }
+}

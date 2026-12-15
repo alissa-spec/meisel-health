@@ -1,74 +1,74 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
 <channel>
   <title>Meisel Health Resources</title>
   <link>https://meiselhealth.com/resources/</link>
-  <description>Evidence-based guides on GLP-1 therapy, peptide protocols, and longevity medicine for women over 40. From Alissa Meisel, MS, OTR/L, Occupational Therapist.</description>
+  <description>Answers to questions about GLP-1s, hormones, and health after 40 from Alissa Meisel, MS, OTR/L, Occupational Therapist.</description>
   <language>en-us</language>
-  <lastBuildDate>Wed, 13 May 2026 00:00:00 GMT</lastBuildDate>
-  <atom:link href="https://meiselhealth.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <atom:link href="https://meiselhealth.com/feed.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>What Are Peptides? A Guide for Women Over 40</title>
+    <title>What are peptides?</title>
     <link>https://meiselhealth.com/resources/what-are-peptides</link>
     <guid>https://meiselhealth.com/resources/what-are-peptides</guid>
     <pubDate>Wed, 08 Apr 2026 00:00:00 GMT</pubDate>
     <author>alissa@meiselhealth.com (Alissa Meisel)</author>
     <category>Peptides</category>
-    <description>Learn what peptides are, how they work in the body, and which peptide protocols may benefit women over 40.</description>
+    <description>Peptides are short chains of amino acids. The word describes a type of molecule. To understand a treatment, you need to know which peptide, in which product, for which purpose.</description>
   </item>
   <item>
-    <title>What Is GLP-1? A Guide for Women Over 40</title>
+    <title>What is GLP-1, and how do the medications work?</title>
     <link>https://meiselhealth.com/resources/what-is-glp1</link>
     <guid>https://meiselhealth.com/resources/what-is-glp1</guid>
     <pubDate>Wed, 15 Apr 2026 00:00:00 GMT</pubDate>
     <author>alissa@meiselhealth.com (Alissa Meisel)</author>
     <category>GLP-1</category>
-    <description>Understand how GLP-1 receptor agonist therapy works, what to expect, and who may be a candidate.</description>
+    <description>GLP-1 is a hormone your body makes. Some prescription medicines act on the same signals to help regulate blood sugar and appetite.</description>
   </item>
   <item>
-    <title>Peptides vs HRT: Options After 40</title>
+    <title>Peptides and hormone therapy after 40</title>
     <link>https://meiselhealth.com/resources/peptides-vs-hrt</link>
     <guid>https://meiselhealth.com/resources/peptides-vs-hrt</guid>
     <pubDate>Wed, 22 Apr 2026 00:00:00 GMT</pubDate>
     <author>alissa@meiselhealth.com (Alissa Meisel)</author>
     <category>Peptides</category>
-    <description>Compare peptide therapy and hormone replacement therapy to understand which approach may be right for you.</description>
+    <description>If hot flashes, night sweats, or poor sleep brought you here, start with the symptom. The terms “peptides” and “hormone therapy” describe very different things.</description>
   </item>
   <item>
-    <title>NAD+ for Women Over 40: A Complete Guide</title>
+    <title>Can NAD+ help me feel less tired?</title>
     <link>https://meiselhealth.com/resources/nad-plus-for-women</link>
     <guid>https://meiselhealth.com/resources/nad-plus-for-women</guid>
     <pubDate>Wed, 29 Apr 2026 00:00:00 GMT</pubDate>
     <author>alissa@meiselhealth.com (Alissa Meisel)</author>
     <category>NAD+</category>
-    <description>Explore what NAD+ does in the body, how it declines with age, and what NAD+ therapy may offer women over 40.</description>
+    <description>NAD+ helps cells use energy. Whether an infusion or supplement will help you feel more alert is a separate question, and the human evidence is limited.</description>
   </item>
   <item>
-    <title>Sermorelin for Women Over 40</title>
+    <title>What to ask about sermorelin</title>
     <link>https://meiselhealth.com/resources/sermorelin-for-women</link>
     <guid>https://meiselhealth.com/resources/sermorelin-for-women</guid>
     <pubDate>Wed, 06 May 2026 00:00:00 GMT</pubDate>
     <author>alissa@meiselhealth.com (Alissa Meisel)</author>
     <category>Sermorelin</category>
-    <description>Learn how sermorelin supports growth hormone production, body composition, sleep, and recovery for women over 40.</description>
+    <description>Sermorelin can stimulate growth hormone release. That biological effect alone doesn’t tell you whether you’ll sleep better, recover faster, or feel stronger.</description>
   </item>
   <item>
-    <title>PT-141 for Women: Sexual Health After 40</title>
+    <title>What is PT-141, and who is it for?</title>
     <link>https://meiselhealth.com/resources/pt-141-for-women</link>
     <guid>https://meiselhealth.com/resources/pt-141-for-women</guid>
     <pubDate>Sun, 10 May 2026 00:00:00 GMT</pubDate>
     <author>alissa@meiselhealth.com (Alissa Meisel)</author>
     <category>PT-141</category>
-    <description>Understand how PT-141 works differently from other treatments and who it may help with sexual health after 40.</description>
+    <description>PT-141 is another name for bremelanotide. Its approved use is specific. A change in desire after 40 deserves a conversation about what’s happening for you.</description>
   </item>
   <item>
-    <title>GLP-1 and Muscle Loss for Women Over 40</title>
+    <title>What should I track besides weight on a GLP-1?</title>
     <link>https://meiselhealth.com/resources/glp1-and-muscle-loss</link>
     <guid>https://meiselhealth.com/resources/glp1-and-muscle-loss</guid>
     <pubDate>Wed, 13 May 2026 00:00:00 GMT</pubDate>
     <author>alissa@meiselhealth.com (Alissa Meisel)</author>
     <category>GLP-1</category>
-    <description>Learn why muscle loss is a concern on GLP-1 therapy and how coaching helps preserve lean mass.</description>
+    <description>The number on the scale can’t tell you how strong you feel carrying groceries or climbing stairs. Those everyday changes are worth talking about, too.</description>
   </item>
 </channel>
 </rss>
