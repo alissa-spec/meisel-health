@@ -9,9 +9,9 @@
   --bar: 72px;
 }
 
-html { scroll-padding-top: calc(var(--bar) + 1rem); }
+/* Let native anchor jumps follow changes in text height as the fonts load. */
+html { scroll-padding-top: calc(var(--bar) + 1rem); overflow-x: clip; }
 body { color: var(--copy); overflow-x: clip; }
-html { overflow-x: clip; }
 main { padding-top: var(--bar); }
 main :is(h1, h2, h3) {
   line-height: 1.06;
@@ -190,7 +190,6 @@ details[open] summary::after { content: '−'; }
   .actions { gap: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal, .hero-reveal { opacity: 1; transform: none; }
 }
