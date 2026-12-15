@@ -7,8 +7,8 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
   <!-- Primary Meta -->
-  <title>Work With Me | 1:1 Coaching for Women Over 40 | Meisel Health</title>
-  <meta name="description" content="Meisel Health's 1:1 coaching program for women over 40 is currently in development. Be the first to know when spots open by booking a free call with Alissa Meisel.">
+  <title>A Seat at the Table | 12-Week Hormone Coaching | Meisel Health</title>
+  <meta name="description" content="Compare weekly private coaching with monthly at-home labs and four private calls without labs. Both include weekly group coaching for 12 weeks.">
   <meta name="author" content="Alissa Meisel">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://meiselhealth.com/work-with-me.html">
@@ -16,8 +16,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Meisel Health">
-  <meta property="og:title" content="Work With Me | Meisel Health">
-  <meta property="og:description" content="Meisel Health's 1:1 coaching program for women over 40 is currently in development. Book a free call to be the first to know when spots open.">
+  <meta property="og:title" content="A Seat at the Table | 12-Week Hormone Coaching | Meisel Health">
+  <meta property="og:description" content="Compare weekly private coaching with monthly at-home labs and four private calls without labs. Both include weekly group coaching for 12 weeks.">
   <meta property="og:url" content="https://meiselhealth.com/work-with-me.html">
   <meta property="og:image" content="https://meiselhealth.com/images/og/homepage.jpg">
   <meta property="og:image:width" content="1200">
@@ -26,8 +26,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Work With Me | Meisel Health">
-  <meta name="twitter:description" content="Meisel Health's 1:1 coaching program for women over 40 is currently in development. Book a free call to be the first to know.">
+  <meta name="twitter:title" content="A Seat at the Table | 12-Week Hormone Coaching | Meisel Health">
+  <meta name="twitter:description" content="Compare weekly private coaching with monthly at-home labs and four private calls without labs. Both include weekly group coaching for 12 weeks.">
   <meta name="twitter:image" content="https://meiselhealth.com/images/og/homepage.jpg">
 
   <!-- Fonts -->
@@ -40,6 +40,8 @@
   <!-- Styles -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/program.css">
 
   <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="images/brand/logo-400.jpg">
@@ -66,14 +68,14 @@
   }
   </script>
 
-  <!-- Schema: Service (1:1 Coaching, status forthcoming) -->
+  <!-- Schema: Service -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "1:1 Health Coaching with Alissa Meisel",
-    "serviceType": "Health Coaching",
-    "description": "Meisel Health's 1:1 coaching program for women over 40 is currently in development. Book a free call to join the waitlist.",
+    "name": "A Seat at the Table with Alissa Meisel",
+    "serviceType": "One-on-one functional hormone coaching",
+    "description": "Compare weekly private coaching with monthly at-home labs and four private calls without labs. Both include weekly group coaching for 12 weeks.",
     "url": "https://meiselhealth.com/work-with-me.html",
     "provider": {
       "@type": "Organization",
@@ -84,7 +86,7 @@
         "@type": "Person",
         "@id": "https://meiselhealth.com/#founder",
         "name": "Alissa Meisel",
-        "jobTitle": "Board-Certified Health Coach"
+        "jobTitle": "Occupational Therapist"
       }
     },
     "audience": {
@@ -92,38 +94,34 @@
       "suggestedMinAge": 40,
       "suggestedGender": "Female"
     },
-    "availability": "https://schema.org/PreOrder",
     "offers": {
       "@type": "Offer",
-      "availability": "https://schema.org/PreOrder",
-      "url": "https://calendly.com/alissameiselhealth/30min"
+      "name": "Full Program and No-Lab Program",
+      "url": "https://meiselhealth.com/contact.html"
     }
   }
   </script>
 </head>
 
 <body>
-
-  <!-- ============================================================
-       NAV
-       ============================================================ -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
     <div class="nav__inner">
       <div class="nav__left">
         <a href="about.html" class="nav__link">About</a>
-        <a href="longevity-quality-of-life.html" class="nav__link">Your Vitality</a>
-        <a href="glp-1-metabolic-support.html" class="nav__link">GLP-1</a>
+        <a href="work-with-me.html" class="nav__link" aria-current="page">Work With Me</a>
+        <a href="resources/" class="nav__link">Resources</a>
       </div>
 
       <a href="/" class="nav__logo">Meisel Health</a>
 
       <div class="nav__right">
         <a href="build-with-me.html" class="nav__link">Build With Me</a>
-        <a href="resources/" class="nav__link">Blog</a>
         <a href="contact.html" class="nav__cta">Book a Free Call</a>
       </div>
 
-      <button class="nav__hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <a href="contact.html" class="mobile-call" aria-label="Book a Free Call">Free Call</a>
+      <button class="nav__hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
         <span></span>
         <span></span>
         <span></span>
@@ -133,79 +131,171 @@
     <!-- Mobile overlay -->
     <div class="nav__overlay" id="nav-overlay" aria-hidden="true">
       <a href="about.html" class="nav__overlay-link">About</a>
+      <a href="work-with-me.html" class="nav__overlay-link" aria-current="page">Work With Me</a>
+      <a href="resources/" class="nav__overlay-link">Resources</a>
       <a href="longevity-quality-of-life.html" class="nav__overlay-link">Your Vitality</a>
       <a href="glp-1-metabolic-support.html" class="nav__overlay-link">GLP-1</a>
       <a href="build-with-me.html" class="nav__overlay-link">Build With Me</a>
-      <a href="resources/" class="nav__overlay-link">Blog</a>
       <a href="contact.html" class="nav__overlay-link">Book a Free Call</a>
     </div>
   </nav>
 
-
-  <!-- ============================================================
-       COMING SOON
-       ============================================================ -->
-  <section class="grain-overlay" style="background-color: #2a2220; min-height: calc(100vh - 72px); display: flex; align-items: center; justify-content: center;">
-    <div style="text-align: center; max-width: 640px; padding: 96px 32px;">
-      <p class="label" style="margin-bottom: 24px;">Coming Soon</p>
-      <h1 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(2.4rem, 8vw, 3rem); color: #ffffff; line-height: 1.05; margin: 0 0 28px 0;">Something Real Is Being Built Here.</h1>
-      <p style="font-family: 'Lora', Georgia, serif; font-size: 18px; color: rgba(255,255,255,0.7); line-height: 1.75; max-width: 560px; margin: 0 auto 48px auto;">Meisel Health's 1:1 coaching program is currently in development. If you'd like to be the first to know when spots open, book a free call below.</p>
-      <a href="contact.html" class="btn-primary btn-primary--bordered">Book a Free Call</a>
+  <main id="main" class="program-page" tabindex="-1">
+  <section class="opening" id="hero" aria-labelledby="coaching-title">
+    <div class="wrap opening__grid">
+      <div>
+        <p class="kicker">A Seat at the Table &nbsp; / &nbsp; 12 weeks online</p>
+        <h1 id="coaching-title">Hormone coaching for women <em>over 40.</em></h1>
+        <p class="lede speakable-answer">Wide awake at 3 a.m. and exhausted by lunch? Seeing the weight creep back after bariatric surgery? We’ll work one-on-one to fit meals, movement, and rest into your week, with or without lab testing.</p>
+        <div class="actions"><a class="action" href="contact.html">Book a Free Call <span aria-hidden="true">&rarr;</span></a>
+          <a class="inline-link" href="#coaching-programs">Compare programs</a></div>
+        <p class="caption">5-minute application · Free 30-minute Zoom call</p>
+      </div>
+      <figure>
+        <img src="images/alissa/alissa5.webp" alt="Alissa Meisel" fetchpriority="high">
+        <figcaption><strong>Alissa Meisel</strong> <span>MS, OTR/L, Occupational Therapist</span></figcaption>
+      </figure>
     </div>
   </section>
 
-
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
-  <footer class="footer grain-overlay" id="book" role="contentinfo">
-    <div class="footer__inner">
-      <!-- Left: Brand -->
-      <div class="footer__brand">
-        <p class="footer__brand-name">Meisel Health</p>
-        <p class="footer__tagline">Real answers. Real protocols. For women who are done guessing.</p>
-        <!-- TODO: Alissa to provide social media URLs for Instagram, Facebook, TikTok -->
-        <div class="footer__social" aria-label="Social media links">
-          <a href="#" class="footer__social-icon" aria-label="Follow Meisel Health on Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <a href="#" class="footer__social-icon" aria-label="Follow Meisel Health on Facebook">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-          <a href="#" class="footer__social-icon" aria-label="Follow Meisel Health on TikTok">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
-          </a>
-        </div>
+  <section class="band options" id="coaching-programs" aria-labelledby="coaching-programs-title">
+    <div class="wrap">
+      <div class="compare-intro">
+        <p class="kicker">Two ways to work together</p>
+        <h2 id="coaching-programs-title">How much support would you like?</h2>
+        <p>Both programs run for 12 weeks and include weekly group coaching. You choose how often we meet privately and whether to use labs.</p>
       </div>
+      <div class="choices">
+        <article class="choice evergreen">
+          <span class="kicker">Weekly 1:1 coaching · My recommendation</span>
+          <h3>Full Program</h3>
+          <p>We’ll use your lab results and how you’re feeling to decide what to adjust each week.</p>
+          <ul>
+            <li><strong>Weekly private call</strong> and a weekly group call</li>
+            <li><strong>At-home labs every 30 days</strong> tailored to you</li>
+            <li><strong>Slack access</strong> to ask me questions between calls</li>
+          </ul>
+          <a class="action light" href="contact.html">Book a Free Call <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="choice">
+          <span class="kicker">Four 1:1 calls over 12 weeks</span>
+          <h3>No-Lab Program</h3>
+          <p>We’ll set priorities together, then you’ll have more time to practice between private calls.</p>
+          <ul>
+            <li><strong>Four private calls</strong> with me over 12 weeks</li>
+            <li><strong>Weekly group call</strong> to ask questions and share ideas</li>
+            <li><strong>No lab testing.</strong> We’ll track changes in daily routines, sleep, and energy.</li>
+          </ul>
+          <a class="action" href="contact.html">Book a Free Call <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+      <div class="included">
+        <h3>In both programs</h3>
+        <p>You’ll get a guide and journal to track your progress, meal plans and recipes for busy weeks, a course you can work through at your own pace, and access to The Table, my free Facebook group.</p>
+      </div>
+      <p class="caption">You don’t have to choose a program before we talk.</p>
+    </div>
+  </section>
 
-      <!-- Middle: Navigation -->
-      <div class="footer__nav">
-        <p class="footer__nav-heading">Navigate</p>
+  <section class="band example" aria-labelledby="week-heading">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">A week in coaching</p>
+        <h2 id="week-heading">“I’m fine until 3 p.m.”</h2>
+      </div>
+      <div>
+        <p>Say you’re exhausted every afternoon. I’d ask you to walk me through yesterday. How did you sleep? When did you get a chance to eat? What was happening at work?</p>
+        <p>If lunch keeps getting pushed to 4 p.m., we might pick two lunches you can pack the night before. At our next check-in, we’ll look at which days that worked, how you felt, and what got in the way.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band labs" id="coaching-labs" aria-labelledby="coaching-labs-title">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Inside the Full Program</p>
+        <h2 id="coaching-labs-title">What can labs tell us?</h2>
+        <p>In occupational therapy, I start with an evaluation before I write a plan. I bring that same habit to coaching. Your results give us a starting point alongside what you tell me about your sleep, appetite, and energy.</p>
+        <!-- TODO(lab review): Confirm the review process across lab partners before describing it. -->
+        <p>Every 30 days, you’ll test at home through my lab partner. Depending on your goals, we may track markers such as thyroid hormones, vitamin D, or blood sugar. We’ll review changes together and write down questions for your doctor.</p>
+      </div>
+      <aside aria-labelledby="founding-offer">
+        <h3 id="founding-offer">Three months of lab reimbursement</h3>
+        <p>Labs are billed separately. If you’re one of my first five 1:1 clients, you’ll pay for the tests up front and I’ll reimburse your lab costs each month for the first three months.</p>
+        <p>Peptides and other prescriptions are paid for separately. A licensed provider makes all prescribing decisions.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="invitation" id="coaching-steps" aria-labelledby="coaching-call-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="coaching-call-title">What happens on the call?</h2>
+        <p>Start with the five-minute application. On our free 30-minute Zoom call, we’ll talk about what you’ve tried, what you want to change, and how much support you’d like. Bring your questions about labs, cost, and timing.</p>
+      </div>
+      <a class="action light" href="contact.html">Book a Free Call <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <section id="coaching-start-here" class="band directory" aria-labelledby="coaching-resources-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="coaching-resources-title">Looking for a place to start?</h2>
+        <p>Try the free guide on your own or bring your questions to The Table. You can also explore my pharmacy partner separately.</p>
+      </div>
+      <div>
+        <article>
+          <h3>The Wobble Check</h3>
+          <p>Get the free PDF by email. In three minutes, find out which part of your routine needs attention and get one step to try for seven days.</p>
+          <a class="inline-link" href="https://meiselhealth.myflodesk.com/wobble-check">Get the Free Guide <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article>
+          <h3>The Table</h3>
+          <p>In my free Facebook group for women over 40, we talk about weight changes, sleep, energy, and hormones. Bring a question, share what’s worked for you, or just read along.</p>
+          <a class="inline-link" href="https://www.facebook.com/groups/1850916759270562">Join the Free Facebook Group <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article>
+          <h3>My Peptide Pharmacy</h3>
+          <p>A licensed provider in my partner network reviews your health history and decides whether a prescription makes sense for you. I don’t prescribe. You pay for any medication separately.</p>
+          <a class="inline-link" href="https://elliemd.com/alissameisel">Visit My Pharmacy Partner <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer" id="book">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="/" class="footer__brand-name">Meisel Health</a>
+        <p class="footer__tagline">Online health coaching for women over 40 with Alissa Meisel, MS, OTR/L, Occupational Therapist.</p>
+        <a class="footer-contact" href="mailto:alissa@meiselhealth.com">alissa@meiselhealth.com</a>
+        <a class="footer-contact" href="https://www.facebook.com/groups/1850916759270562">Join The Table on Facebook</a>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer__nav-heading">Explore</p>
         <ul class="footer__nav-list">
-          <li><a href="about.html" class="footer__nav-link">About</a></li>
-          <li><a href="glp-1-metabolic-support.html" class="footer__nav-link">GLP-1 &amp; Metabolic Support</a></li>
-          <li><a href="longevity-quality-of-life.html" class="footer__nav-link">Longevity &amp; Quality of Life</a></li>
+          <li><a href="about.html" class="footer__nav-link">About Alissa</a></li>
           <li><a href="work-with-me.html" class="footer__nav-link">Work With Me</a></li>
+          <li><a href="/resources/" class="footer__nav-link">Resources</a></li>
+          <li><a href="glp-1-metabolic-support.html" class="footer__nav-link">GLP-1 &amp; Coaching</a></li>
+          <li><a href="longevity-quality-of-life.html" class="footer__nav-link">Your Vitality</a></li>
           <li><a href="build-with-me.html" class="footer__nav-link">Build With Me</a></li>
           <li><a href="contact.html" class="footer__nav-link">Book a Free Call</a></li>
         </ul>
-      </div>
-
-      <!-- Right: Compliance -->
+      </nav>
       <div class="footer__compliance">
-        <p class="footer__compliance-heading">Compliance</p>
-        <p class="footer__compliance-text">The information provided on this website is for educational purposes only and is not intended to diagnose, treat, cure, or prevent any disease or medical condition. Content is not a substitute for professional medical advice. Always consult your physician or qualified healthcare provider before starting any new health protocol, supplement, or medication. Individual results may vary. Meisel Health does not prescribe medications or provide medical treatment.</p>
+        <p class="footer__compliance-heading">About coaching</p>
+        <p class="footer__compliance-text">I educate and coach. I do not diagnose, prescribe or treat. Labs are separate from coaching and ordered through my lab partner, and any prescription is decided by a licensed provider. Results vary.</p>
+        <p class="footer__compliance-text">This site is for education. Please talk with your licensed healthcare provider about medical decisions.</p>
       </div>
     </div>
-
     <div class="footer__bottom">
       <div class="footer__bottom-rule"></div>
-      <p class="footer__copyright">&copy; 2025 Meisel Health. All rights reserved.</p>
+      <p class="footer__copyright">&copy; 2026 Meisel Health. All rights reserved.</p>
     </div>
   </footer>
 
-
-  <!-- Scripts -->
   <script src="js/main.js" defer></script>
 </body>
 </html>

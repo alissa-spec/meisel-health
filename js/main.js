@@ -1,7 +1,7 @@
 /**
  * MEISEL HEALTH — Main JavaScript
  * Vanilla JS, no dependencies. Modern syntax for direct script inclusion.
- * Handles: navigation, scroll effects, animations, FAQ, parallax, cookies.
+ * Handles: navigation, scroll effects, animations, parallax, cookies.
  */
 
 (function () {
@@ -23,35 +23,41 @@
   /** True when viewport is narrower than 768px */
   const isMobile = () => window.innerWidth < 768;
 
-  /** Sticky nav height in px — used for scroll offset */
-  const NAV_HEIGHT = 72;
-
-
   /* =========================================================================
    * 1. MOBILE NAVIGATION
    *    Hamburger toggle, full-screen overlay, scroll lock, ESC to close.
    * ======================================================================= */
 
   const initMobileNav = () => {
-    const nav       = document.querySelector('.nav');
     const hamburger = document.querySelector('.nav__hamburger');
     const overlay   = document.querySelector('.nav__overlay');
     const links     = overlay?.querySelectorAll('a');
 
     if (!hamburger || !overlay) return;
 
+    const background = document.querySelectorAll('main, footer, .skip-link, .nav__logo, .mobile-call');
+    const desktop = window.matchMedia('(min-width: 1101px)');
     const open = () => {
+      document.querySelector('.cookie-consent')?.setAttribute('inert', '');
+      background.forEach(el => { el.inert = true; });
       hamburger.classList.add('active');
       overlay.classList.add('active');
       document.body.style.overflow = 'hidden';
       hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', 'Close menu');
+      overlay.setAttribute('aria-hidden', 'false');
+      links[0]?.focus();
     };
 
     const close = () => {
+      document.querySelector('.cookie-consent')?.removeAttribute('inert');
+      background.forEach(el => { el.inert = false; });
       hamburger.classList.remove('active');
       overlay.classList.remove('active');
       document.body.style.overflow = '';
       hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open menu');
+      overlay.setAttribute('aria-hidden', 'true');
     };
 
     const toggle = () => {
@@ -61,12 +67,32 @@
 
     hamburger.addEventListener('click', toggle);
 
+    desktop.addEventListener('change', () => {
+      if (desktop.matches && overlay.classList.contains('active')) close();
+    });
+
+    // Keep keyboard focus inside the open menu.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab' || !overlay.classList.contains('active')) return;
+      const last = links[links.length - 1];
+      if (event.shiftKey && document.activeElement === hamburger) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        hamburger.focus();
+      }
+    });
+
     // Close on link click inside overlay
     links?.forEach(link => link.addEventListener('click', close));
 
     // Close on Escape key
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape' && overlay.classList.contains('active')) {
+        close();
+        hamburger.focus();
+      }
     });
   };
 
@@ -80,7 +106,12 @@
   const initScrollReveal = () => {
     const elements = document.querySelectorAll('.reveal');
     if (!elements.length) return;
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      elements.forEach(el => el.classList.add('visible'));
+      return;
+    }
 
+    document.body.classList.add('motion-ready');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach(entry => {
@@ -97,7 +128,7 @@
           observer.unobserve(el); // once: true behavior
         });
       },
-      { threshold: 0.12 }
+      { rootMargin: '0px 0px 48px', threshold: 0 }
     );
 
     elements.forEach(el => observer.observe(el));
@@ -194,101 +225,6 @@
       track.style.whiteSpace = 'nowrap';
       requestAnimationFrame(animate);
     }, 500);
-  };
-
-
-  /* =========================================================================
-   * 6. FAQ ACCORDION
-   *    Click `.faq__question` to toggle `.faq__item--open` on parent.
-   *    Animates answer height. Only one open at a time.
-   * ======================================================================= */
-
-  const initFaqAccordion = () => {
-    const questions = document.querySelectorAll('.faq__question');
-    if (!questions.length) return;
-
-    questions.forEach(question => {
-      question.addEventListener('click', () => {
-        const item   = question.closest('.faq__item');
-        const answer = item?.querySelector('.faq__answer');
-        const icon   = question.querySelector('.faq__icon');
-        if (!item || !answer) return;
-
-        const isOpen = item.classList.contains('faq__item--open');
-
-        // Close all other items first (one-at-a-time behavior)
-        document.querySelectorAll('.faq__item--open').forEach(openItem => {
-          if (openItem === item) return;
-          const openAnswer = openItem.querySelector('.faq__answer');
-          const openIcon   = openItem.querySelector('.faq__icon');
-
-          openItem.classList.remove('faq__item--open');
-          if (openAnswer) {
-            openAnswer.style.maxHeight = '0';
-          }
-          if (openIcon) {
-            openIcon.textContent = '+';
-            openIcon.setAttribute('aria-label', 'Expand');
-          }
-        });
-
-        // Toggle current item
-        if (isOpen) {
-          item.classList.remove('faq__item--open');
-          answer.style.maxHeight = '0';
-          if (icon) {
-            icon.textContent = '+';
-            icon.setAttribute('aria-label', 'Expand');
-          }
-        } else {
-          item.classList.add('faq__item--open');
-          answer.style.maxHeight = answer.scrollHeight + 'px';
-          if (icon) {
-            icon.textContent = '\u2212'; // minus sign
-            icon.setAttribute('aria-label', 'Collapse');
-          }
-        }
-      });
-    });
-
-    // Recalculate open answer height on resize (content reflow)
-    window.addEventListener('resize', debounce(() => {
-      const openAnswer = document.querySelector('.faq__item--open .faq__answer');
-      if (openAnswer) {
-        openAnswer.style.maxHeight = openAnswer.scrollHeight + 'px';
-      }
-    }));
-  };
-
-
-  /* =========================================================================
-   * 7. SMOOTH SCROLL
-   *    All anchor links (href="#...") scroll smoothly with nav offset.
-   * ======================================================================= */
-
-  const initSmoothScroll = () => {
-    document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[href^="#"]');
-      if (!link) return;
-
-      const targetId = link.getAttribute('href');
-      if (targetId === '#' || !targetId) return;
-
-      const target = document.querySelector(targetId);
-      if (!target) return;
-
-      e.preventDefault();
-
-      const top = target.getBoundingClientRect().top + window.scrollY - NAV_HEIGHT;
-
-      window.scrollTo({
-        top,
-        behavior: 'smooth'
-      });
-
-      // Update URL hash without jumping
-      history.pushState(null, '', targetId);
-    });
   };
 
 
@@ -408,8 +344,12 @@
   const initCookieConsent = () => {
     const STORAGE_KEY = 'meisel_cookie_consent';
 
-    // If already accepted, do nothing
-    if (localStorage.getItem(STORAGE_KEY)) return;
+    // Honor a previous choice.
+    try {
+      if (localStorage.getItem(STORAGE_KEY)) return;
+    } catch {
+      // A browser blocking storage should still be able to dismiss the notice.
+    }
 
     // Build the bar
     const bar = document.createElement('div');
@@ -420,8 +360,7 @@
     bar.innerHTML = `
       <div class="cookie-consent__inner">
         <p class="cookie-consent__text">
-          We use cookies to improve your experience. By continuing to browse,
-          you agree to our use of cookies.
+          We use cookies to improve your experience.
         </p>
         <div class="cookie-consent__actions">
           <button class="cookie-consent__accept" type="button">Accept</button>
@@ -440,13 +379,13 @@
         bottom: 0;
         left: 0;
         right: 0;
-        z-index: 9999;
+        z-index: 250;
         background: #072c26;
         border-top: 1px solid rgba(196, 206, 98, 0.25);
-        padding: 16px 24px;
+        padding: 9px var(--gutter) max(9px, env(safe-area-inset-bottom));
         transform: translateY(100%);
         transition: transform 400ms ease;
-        font-family: 'Jost', 'Helvetica Neue', sans-serif;
+        font-family: var(--font-body);
       }
       .cookie-consent--visible {
         transform: translateY(0);
@@ -457,8 +396,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
-        flex-wrap: wrap;
+        gap: 10px;
       }
       .cookie-consent__text {
         color: rgba(255, 255, 255, 0.7);
@@ -467,25 +405,25 @@
         letter-spacing: 0.02em;
         margin: 0;
         flex: 1;
-        min-width: 200px;
+        min-width: 0;
       }
       .cookie-consent__actions {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 4px;
         flex-shrink: 0;
       }
       .cookie-consent__accept {
         background: #0e574b;
         color: #ffffff;
         border: 1.5px solid #c4ce62;
-        font-family: 'Jost', 'Helvetica Neue', sans-serif;
+        font-family: var(--font-body);
         font-size: 12px;
         font-weight: 500;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        padding: 0 20px;
-        height: 36px;
+        padding: 0 10px;
+        height: 40px;
         cursor: pointer;
         transition: background 200ms ease;
         border-radius: 0;
@@ -496,10 +434,10 @@
       .cookie-consent__dismiss {
         background: none;
         border: none;
-        color: rgba(255, 255, 255, 0.45);
+        color: rgba(255, 255, 255, 0.85);
         font-size: 22px;
         cursor: pointer;
-        padding: 4px 8px;
+        padding: 8px 12px;
         line-height: 1;
         transition: color 150ms ease;
       }
@@ -518,14 +456,18 @@
       });
     });
 
-    const dismiss = () => {
-      localStorage.setItem(STORAGE_KEY, 'accepted');
+    const dismiss = (preference) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, preference);
+      } catch {
+        // Dismiss for this page only.
+      }
       bar.classList.remove('cookie-consent--visible');
       setTimeout(() => bar.remove(), 400);
     };
 
-    bar.querySelector('.cookie-consent__accept')?.addEventListener('click', dismiss);
-    bar.querySelector('.cookie-consent__dismiss')?.addEventListener('click', dismiss);
+    bar.querySelector('.cookie-consent__accept')?.addEventListener('click', () => dismiss('accepted'));
+    bar.querySelector('.cookie-consent__dismiss')?.addEventListener('click', () => dismiss('dismissed'));
   };
 
 
@@ -539,8 +481,6 @@
     initNavScroll();
     initHeroStagger();
     initTickerFallback();
-    initFaqAccordion();
-    initSmoothScroll();
     initParallax();
     initPhotoStripTouch();
     initPerformanceCleanup();
